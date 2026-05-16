@@ -1,0 +1,42 @@
+---
+import "../styles/global.css";
+import NavBar from "@/components/NavBar.astro";
+
+interface Props {
+  title?: string;
+  hideNav?: boolean;
+}
+
+const { title = "Campeonato", hideNav = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <script>
+      const savedTheme = localStorage.getItem("theme");
+      if (savedTheme === "dark") {
+        document.documentElement.classList.add("dark");
+      } else if (savedTheme === "light") {
+        document.documentElement.classList.remove("dark");
+      }
+      window.addEventListener("DOMContentLoaded", () => {
+        if (savedTheme === "dark") {
+          document.body?.classList.add("dark");
+        } else if (savedTheme === "light") {
+          document.body?.classList.remove("dark");
+        }
+      });
+    </script>
+  </head>
+  <body class="min-h-screen bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
+    {!hideNav && <NavBar />}
+    <slot />
+  </body>
+</html>
